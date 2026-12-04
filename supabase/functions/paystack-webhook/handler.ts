@@ -85,7 +85,7 @@ export async function handlePaystackWebhook(
     if (!payment || payment.status !== 'pending') return json({ received: true });
 
     if (event.event === 'charge.failed') {
-      await db.rpc('mark_payment_failed', { p_payment_id: payment.id, p_raw: event });
+      await db.rpc('fail_payment_attempt', { p_payment_id: payment.id, p_raw: event });
       return json({ received: true });
     }
     if (event.event !== 'charge.success') return json({ received: true });

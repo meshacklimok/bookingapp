@@ -51,7 +51,7 @@ export async function handleMpesaReconcile(
       // No receipt or amount comes back from the query; the push itself was for the stored amount.
       const { error: rpcError } = status.resultCode === '0'
         ? await db.rpc('confirm_booking_payment', { p_payment_id: payment.id, p_receipt: null, p_raw: raw })
-        : await db.rpc('mark_payment_failed', { p_payment_id: payment.id, p_raw: raw });
+        : await db.rpc('fail_payment_attempt', { p_payment_id: payment.id, p_raw: raw });
       if (rpcError) throw rpcError;
       if (status.resultCode === '0') counts.confirmed++;
       else counts.failed++;

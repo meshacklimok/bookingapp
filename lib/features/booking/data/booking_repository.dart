@@ -88,7 +88,7 @@ class BookingRepository {
   Future<List<Booking>> mine() async {
     final rows = await _client
         .from('bookings')
-        .select('*, services(title, booking_mode, free_cancel_hours, late_refund_pct), payments(refunds(status)), reviews(rating)')
+        .select('*, services(title, booking_mode), payments(refunds(status))')
         .eq('customer_id', _client.auth.currentUser!.id)
         .order('starts_at', ascending: false);
     return rows.map(Booking.fromMap).toList();

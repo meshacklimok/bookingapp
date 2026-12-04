@@ -28,3 +28,6 @@ ios/Flutter/Generated.xcconfig
 supabase/.env
 supabase/.branches/
 supabase/.temp/
+
+# Local Netlify folder
+.netlify
