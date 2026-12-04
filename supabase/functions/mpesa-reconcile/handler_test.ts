@@ -61,7 +61,7 @@ Deno.test('fails a payment the customer cancelled or that timed out', async () =
   const { query } = answers({ ws_CO_1: done('1032'), ws_CO_2: done('1037') });
   const res = await handleMpesaReconcile(post(), () => db, query);
   assertEquals(await res.json(), { confirmed: 0, failed: 2, processing: 0, errors: 0 });
-  assertEquals(rpcCalls.map((c) => c.name), ['mark_payment_failed', 'mark_payment_failed']);
+  assertEquals(rpcCalls.map((c) => c.name), ['fail_payment_attempt', 'fail_payment_attempt']);
 });
 
 Deno.test('leaves a payment alone while the customer has not answered yet', async () => {

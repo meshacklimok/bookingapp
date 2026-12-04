@@ -79,7 +79,7 @@ Deno.test('marks the payment failed on charge.failed without calling Paystack', 
     throw new Error('should not verify');
   });
   assertEquals(res.status, 200);
-  assertEquals(rpcCalls.map((c) => c.name), ['mark_payment_failed']);
+  assertEquals(rpcCalls.map((c) => c.name), ['fail_payment_attempt']);
 });
 
 Deno.test('ignores payments that are not pending and unrelated events', async () => {
